@@ -1,0 +1,40 @@
+# --- Environnement Python ---
+env/
+.venv/
+venv/
+
+# --- Fichiers générés par Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Outils de tests et de qualité ---
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Données du pipeline (jamais dans Git) ---
+data/
+*.duckdb
+*.duckdb.wal
+
+# --- Secrets ---
+.env
+
+# --- Visual Studio ---
+.vs/
+*.user
+*.suo
+bin/
+obj/
+
+# --- Fichiers de projet Visual Studio (voir note) ---
+*.sln
+*.pyproj
+
+# --- Windows ---
+Thumbs.db
+Desktop.ini

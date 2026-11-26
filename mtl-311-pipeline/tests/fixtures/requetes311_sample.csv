@@ -1,0 +1,6 @@
+ID_UNIQUE,NATURE,ACTI_NOM,TYPE_LIEU_INTERV,ARRONDISSEMENT,ARRONDISSEMENT_GEO,UNITE_RESP_PARENT,DDS_DATE_CREATION,PROVENANCE_ORIGINALE,RUE,LIN_CODE_POSTAL,LOC_LAT,LOC_LONG,LOC_ERREUR_GDT,DERNIER_STATUT,DATE_DERNIER_STATUT
+2026-00000001,Requête,Nid-de-poule,Adresse,Le Plateau-Mont-Royal,Le Plateau-Mont-Royal,Direction des travaux publics,2026-11-20T08:15:00,Téléphone,Rue Saint-Denis,H2J,45.5231,-73.5817,0,Prise en charge,2026-11-20T10:02:00
+2026-00000002,Plainte,Collecte des ordures - non effectuée,Adresse,Rosemont–La Petite-Patrie,Rosemont–La Petite-Patrie,Direction des travaux publics,2026-11-20T09:40:00,Courriel,Rue Beaubien Est,H2S,45.5402,-73.6011,0,Terminée,2026-11-21T14:30:00
+,Information,Stationnement - vignette,,Ville-Marie,,,2026-11-21T11:05:00,Téléphone,,,,,,,
+2026-00000003,Requête,Lampadaire défectueux,Intersection,Verdun,Verdun,Direction des travaux publics,2026-11-21T19:22:00,Application mobile,Rue Wellington,H4G,45.4598,-73.5694,1,Transmise pour traitement,2026-11-22T08:00:00
+2026-00000004,Commentaire,"Déneigement - trottoir, glace",Adresse,Ahuntsic-Cartierville,Ahuntsic-Cartierville,Direction des travaux publics,2026-11-22T07:10:00,Site internet,Boulevard Gouin Ouest,H3M,45.5456,-73.6890,0,Acceptée,2026-11-22T07:10:00
