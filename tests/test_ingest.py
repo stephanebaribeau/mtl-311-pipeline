@@ -48,3 +48,23 @@ def test_schema_change_fails_loudly(dirs, tmp_path):
     with pytest.raises(ValueError, match="Colonnes manquantes"):
         ingest.run(date(2026,11,23), source_file=bad, **dirs)
 
+
+def test_cli_main_runs_end_to_end(tmp_path, monkeypatch):
+    # main() lit les dossiers de config via run() : on les redirige vers tmp_path
+    monkeypatch.setenv("MTL311_DATA_DIR", str(tmp_path))
+    real_run = ingest.run
+
+    def run_in_tmp(snapshot_date, **kw):
+        return real_run(
+            snapshot_date,
+            landing_dir=tmp_path / "landing",
+            bronze_dir=tmp_path / "bronze",
+            **kw,
+        )
+
+    monkeypatch.setattr(ingest, "run", run_in_tmp)
+
+    # Sans --date : la date par défaut utilise le fuseau America/Toronto
+    ingest.main(["--source-file", str(FIXTURE)])
+
+    assert list((tmp_path / "bronze").glob("snapshot_date=*/data.parquet"))

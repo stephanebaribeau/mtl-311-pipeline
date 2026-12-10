@@ -7,10 +7,11 @@ requires-python = ">=3.11"
 dependencies = [
 	"duckdb>=1.1",
 	"requests>=2.31",
+	"tzdata>=2024.1",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "ruff>=0.6", "pip-tools>=7.4"]
 
 [project.scripts]
 mtl311-ingest = "mtl311.ingest:main"

@@ -4,12 +4,18 @@
 #
 #    pip-compile --extra=dev --output-file=requirements-dev.txt pyproject.toml
 #
+build==1.6.1
+    # via pip-tools
 certifi==2026.11.20
     # via requests
 charset-normalizer==3.5.3
     # via requests
+click==8.5.1
+    # via pip-tools
 colorama==0.4.6
-    # via pytest
+    # via
+    #   build
+    #   pytest
 duckdb==2.0.1
     # via mtl311 (pyproject.toml)
 idna==3.20
@@ -17,16 +23,33 @@ idna==3.20
 iniconfig==2.3.1
     # via pytest
 packaging==26.4
-    # via pytest
+    # via
+    #   build
+    #   pytest
+    #   wheel
+pip-tools==7.7.0
+    # via mtl311 (pyproject.toml)
 pluggy==1.7.0
     # via pytest
 pygments==2.21.0
     # via pytest
+pyproject-hooks==1.3.3
+    # via
+    #   build
+    #   pip-tools
 pytest==9.2.0
     # via mtl311 (pyproject.toml)
 requests==2.34.2
     # via mtl311 (pyproject.toml)
 ruff==0.17.6
     # via mtl311 (pyproject.toml)
+tzdata==2026.6
+    # via mtl311 (pyproject.toml)
 urllib3==2.8.0
     # via requests
+wheel==0.48.0
+    # via pip-tools
+
+# The following packages are considered to be unsafe in a requirements file:
+# pip
+# setuptools

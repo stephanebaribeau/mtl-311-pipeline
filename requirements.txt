@@ -14,5 +14,7 @@ idna==3.20
     # via requests
 requests==2.34.2
     # via mtl311 (pyproject.toml)
+tzdata==2026.6
+    # via mtl311 (pyproject.toml)
 urllib3==2.8.0
     # via requests
