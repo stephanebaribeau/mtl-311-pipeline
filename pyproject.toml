@@ -24,7 +24,7 @@ packages = ["src/mtl311"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
-testpaths = ["test"]
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
