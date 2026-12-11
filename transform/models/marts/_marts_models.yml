@@ -24,3 +24,49 @@ models:
         data_tests: [unique, not_null]
       - name: date_jour
         data_tests: [unique, not_null]
+
+  - name: fct_requetes
+    description: "Une ligne par requête 311 (hors Information), dans son état actuel."
+    columns:
+      - name: requete_id
+        data_tests: [unique, not_null]
+
+      - name: arrondissement_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_arrondissement')
+                field: arrondissement_key
+
+      - name: activite_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_activite')
+                field: activite_key
+
+      - name: date_creation_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: nature
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Requête", "Plainte", "Commentaire"]
+
+      - name: delai_traitement_jours
+        description: "Jours entre la création et la fermeture. Nul si la requête est encore ouverte."
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+              config:
+                where: "est_fermee"
+                severity: warn
