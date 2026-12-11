@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_requetes_courantes
+    description: "État actuel de chaque requête (snapshot le plus récent, hors Information)."
+    columns:
+      - name: requete_id
+        data_tests:
+          - unique
+          - not_null

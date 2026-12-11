@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_arrondissement
+    description: "Territoires : 19 arrondissements, villes liées, services centraux, hors territoire, et un membre inconnu."
+    columns:
+      - name: arrondissement_key
+        data_tests: [unique, not_null]
+      - name: arrondissement
+        data_tests: [unique, not_null]
+
+  - name: dim_activite
+    description: "Types d'activité des requêtes 311."
+    columns:
+      - name: activite_key
+        data_tests: [unique, not_null]
+      - name: activite
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    description: "Calendrier quotidien de 2022 à un an dans le futur."
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+      - name: date_jour
+        data_tests: [unique, not_null]
