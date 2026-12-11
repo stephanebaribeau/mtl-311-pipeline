@@ -38,3 +38,9 @@ obj/
 # --- Windows ---
 Thumbs.db
 Desktop.ini
+
+
+# --- dbt ---
+transform/target/
+transform/dbt_packages/
+transform/logs/

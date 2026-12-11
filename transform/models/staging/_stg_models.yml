@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_requetes_311
+    description: "Requêtes 311 typées et normalisées. Grain : une ligne par requête et par snapshot."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [snapshot_date, requete_id]
+          config:
+            where: "requete_id is not null"
+    columns:
+      - name: requete_id
+        description: "Identifiant unique. Absent pour les demandes de nature Information."
+        data_tests:
+          - not_null:
+              config:
+                where: "nature <> 'Information'"
+
+      - name: nature
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Requête", "Information", "Commentaire", "Plainte"]
+
+      - name: dernier_statut
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - "Terminée"
+                  - "Refusée"
+                  - "Prise en charge"
+                  - "Annulée"
+                  - "Transmise pour traitement"
+                  - "Acceptée"
+                  - "Supprimée"
+                  - "Réactivée"
+                  - "Urgente"
+
+      - name: cree_le
+        data_tests:
+          - not_null
+
+      - name: snapshot_date
+        data_tests:
+          - not_null

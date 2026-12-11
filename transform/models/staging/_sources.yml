@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Données brutes ingérées par mtl311-ingest (Parquet, tout en texte)."
+    meta:
+      external_location: "read_parquet('../data/bronze/{name}/*/*.parquet', hive_partitioning = false)"
+    tables:
+      - name: requetes_311
+        description: >
+          Demandes de services citoyennes (requêtes 311) de la Ville de Montréal,
+          un snapshot complet par jour d'ingestion. Licence CC-BY 4.0.
