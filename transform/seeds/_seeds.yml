@@ -1,0 +1,21 @@
+version: 2
+
+seeds:
+  - name: arrondissements
+    description: >
+      Table de référence maintenue à la main : classe chaque valeur du champ
+      ARRONDISSEMENT de la source 311 selon le type de territoire.
+    config:
+      column_types:
+        arrondissement: varchar
+        type_territoire: varchar
+    columns:
+      - name: arrondissement
+        data_tests:
+          - unique
+          - not_null
+      - name: type_territoire
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Arrondissement", "Ville liée", "Services centraux", "Hors territoire"]

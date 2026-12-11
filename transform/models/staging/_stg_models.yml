@@ -46,3 +46,15 @@ models:
       - name: snapshot_date
         data_tests:
           - not_null
+
+      - name: arrondissement_responsable
+        description: "Arrondissement ou ville liée responsable de la demande."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('arrondissements')
+                field: arrondissement
+          - not_null:
+              config:
+                where: "nature <> 'Information'"
+                severity: warn
