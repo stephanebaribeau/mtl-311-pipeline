@@ -8,3 +8,21 @@ models:
         data_tests:
           - unique
           - not_null
+  - name: int_statuts_historique
+    description: "Historique des statuts (SCD type 2), reconstruit à partir des snapshots quotidiens."
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "valide_au is null or valide_au >= valide_du"
+    columns:
+      - name: statut_historique_key
+        data_tests: [unique, not_null]
+      - name: requete_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_requetes_courantes')
+                field: requete_id
+              config:
+                severity: warn

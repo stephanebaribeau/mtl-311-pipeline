@@ -115,6 +115,18 @@ def partition(base: Path, snapshot_date: str) -> Path:
     return base / f"snapshot_date={snapshot_date}"
 
 
+def latest_manifest(bronze_dir: Path, exclude: str) -> dict | None:
+    """Manifeste du snapshot le plus récent, en excluant la date en cours de chargement."""
+    manifests = sorted(
+        p
+        for p in bronze_dir.glob(f"snapshot_date=*/{MANIFEST_NAME}")
+        if p.parent.name != f"snapshot_date={exclude}"
+    )
+    if not manifests:
+        return None
+    # Les dates ISO (AAAA-MM-JJ) se trient correctement comme du texte
+    return json.loads(manifests[-1].read_text())
+
 
 def run(snapshot_date: date, source_url: str=config.SOURCE_URL, source_file: Path | None = None, landing_dir: Path = config.LANDING_DIR, bronze_dir: Path = config.BRONZE_DIR, force: bool = False,) -> IngestResult:
     snap = snapshot_date.isoformat()
@@ -134,6 +146,15 @@ def run(snapshot_date: date, source_url: str=config.SOURCE_URL, source_file: Pat
 
     digest = sha256_of(landing_csv)
 
+    # 2a. Source identique au dernier snapshot → rien de nouveau, on n'écrit rien.
+    previous_snapshot = latest_manifest(bronze_dir, exclude=snap)
+    if previous_snapshot and previous_snapshot.get("sha256") == digest and not force:
+        log.info(
+            "Source identique au snapshot du %s : rien de nouveau, on saute.",
+            previous_snapshot["snapshot_date"],
+        )
+        shutil.rmtree(landing_csv.parent)  # on ne garde pas une copie inutile du CSV
+        return IngestResult(**{**previous_snapshot, "skipped": True})
 
     # 2. Meme fichier déjà chargé pour cette date -> rien à faire.
     if manifest_path.exists() and not force:

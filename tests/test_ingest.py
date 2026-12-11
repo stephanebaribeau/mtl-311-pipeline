@@ -68,3 +68,12 @@ def test_cli_main_runs_end_to_end(tmp_path, monkeypatch):
     ingest.main(["--source-file", str(FIXTURE)])
 
     assert list((tmp_path / "bronze").glob("snapshot_date=*/data.parquet"))
+
+def test_unchanged_source_on_new_day_is_skipped(dirs):
+    ingest.run(date(2026, 12, 9), source_file=FIXTURE, **dirs)
+    second = ingest.run(date(2026, 12, 10), source_file=FIXTURE, **dirs)
+
+    assert second.skipped
+    assert not (dirs["bronze_dir"] / "snapshot_date=2026-12-10").exists()
+    assert not (dirs["landing_dir"] / "snapshot_date=2026-12-10").exists()
+    assert count_bronze(dirs["bronze_dir"]) == 5  # aucune ligne en double
